@@ -1,0 +1,124 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}STRATIX - Liste des Projets{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <div class="card shadow-sm border-0" style="border-radius: 15px;">
+        <div class="card-header bg-white py-4">
+            <div class="row g-3 align-items-center">
+                <div class="col-lg-2">
+                    <h3 class="mb-0 fw-bold">🚀 STRATIX</h3>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="input-group shadow-sm" style="border-radius: 10px overflow: hidden;">
+                        <span class="input-group-text bg-white border-end-0">
+                            <i class="fas fa-search text-muted"></i>
+                        </span>
+                        <input type="text" id="searchInput" class="form-control border-start-0 ps-0" 
+                               placeholder="Rechercher par nom..." style="border-radius: 0 10px 10px 0;">
+                    </div>
+                </div>
+                
+                <div class="col-lg-3">
+                    <select id="statutFilter" class="form-select fw-bold border-primary text-primary shadow-sm" style="border-radius: 10px;">
+                        <option value="">Tous les statuts</option>
+                        <option value="Planifié">Planifié</option>
+                        <option value="En cours">En cours</option>
+                        <option value="Terminé">Terminé</option>
+                        <option value="Annulé">Annulé</option>
+                    </select>
+                </div>
+
+                <div class="col-lg-3 text-end">
+                    <a href="{{ path('app_projet_archives') }}" class="btn btn-outline-secondary shadow-sm" title="Voir les archives">
+                        <i class="fas fa-archive"></i>
+                    </a>
+                    <a href="{{ path('app_projet_new') }}" class="btn btn-primary shadow-sm ms-2 px-3">
+                        <i class="fas fa-plus"></i> Nouveau
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0" id="projetTable">
+                    <thead class="table-light text-secondary small">
+                        <tr>
+                            <th class="ps-4 py-3">NOM DU PROJET</th>
+                            <th class="py-3">BUDGET</th>
+                            <th class="py-3">STATUT</th>
+                            <th class="text-center py-3">ACTIONS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="projetTableBody">
+                    {% for projet in projets %}
+                        <tr class="align-middle projet-row">
+                            <td class="ps-4 fw-bold projet-nom text-dark">{{ projet.nom }}</td>
+                            <td class="fw-bold text-success">{{ projet.budget }} dt</td>
+                            <td>
+                                <span class="badge projet-statut-badge px-3 py-2
+                                    {% if projet.statut == 'En cours' %}bg-warning text-dark
+                                    {% elseif projet.statut == 'Terminé' %}bg-success
+                                    {% elseif projet.statut == 'Annulé' %}bg-danger
+                                    {% else %}bg-info text-dark{% endif %}" style="border-radius: 8px;">
+                                    {{ projet.statut }}
+                                </span>
+                            </td>
+                            <td class="text-center">
+                                <div class="btn-group shadow-sm" style="border-radius: 8px; overflow: hidden;">
+                                    <a href="{{ path('app_projet_show', {'id': projet.id}) }}" class="btn btn-sm btn-light border-end" title="Détails">
+                                        <i class="fas fa-eye text-primary"></i>
+                                    </a>
+                                    <a href="{{ path('app_projet_edit', {'id': projet.id}) }}" class="btn btn-sm btn-light border-end" title="Modifier">
+                                        <i class="fas fa-edit text-warning"></i>
+                                    </a>
+                                    <a href="{{ path('app_projet_archive_action', {'id': projet.id}) }}" 
+                                       class="btn btn-sm btn-light" 
+                                       onclick="return confirm('Archiver ce projet ?')"
+                                       title="Archiver">
+                                        <i class="fas fa-box-archive text-danger"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-5 text-muted">Aucun projet actif pour le moment.</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('searchInput');
+    const statutFilter = document.getElementById('statutFilter');
+    const rows = document.querySelectorAll('.projet-row');
+
+    function filterTable() {
+        const searchText = searchInput.value.toLowerCase();
+        const statutValue = statutFilter.value;
+
+        rows.forEach(row => {
+            const nom = row.querySelector('.projet-nom').textContent.toLowerCase();
+            const statut = row.querySelector('.projet-statut-badge').textContent.trim();
+
+            const matchesSearch = nom.includes(searchText);
+            const matchesStatut = statutValue === "" || statut === statutValue;
+
+            row.style.display = (matchesSearch && matchesStatut) ? "" : "none";
+        });
+    }
+
+    searchInput.addEventListener('input', filterTable); // 'input' est plus fluide que 'keyup'
+    statutFilter.addEventListener('change', filterTable);
+});
+</script>
+{% endblock %}

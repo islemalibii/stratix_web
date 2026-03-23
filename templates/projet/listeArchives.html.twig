@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="card shadow-sm border-0">
+    <div class="card-header bg-secondary text-white py-3 d-flex justify-content-between align-items-center">
+        <h3 class="mb-0">📁 Dossier des Archives</h3>
+        <a href="{{ path('app_projet_index') }}" class="btn btn-light btn-sm">Retour aux projets</a>
+    </div>
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th class="ps-4">Nom</th>
+                    <th>Budget</th>
+                    <th class="text-center">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for projet in projets %}
+                <tr class="align-middle">
+                    <td class="ps-4">{{ projet.nom }}</td>
+                    <td>{{ projet.budget }} dt</td>
+                    <td class="text-center">
+                        <a href="{{ path('app_projet_unarchive_action', {'id': projet.id}) }}" class="btn btn-sm btn-success">
+                            <i class="fa fa-undo"></i> Désarchiver
+                        </a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="3" class="text-center py-4 text-muted">Aucun projet archivé.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

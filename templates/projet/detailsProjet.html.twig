@@ -1,0 +1,48 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-white py-3">
+                <h3 class="mb-0">🔍 Détails du Projet</h3>
+            </div>
+            <div class="card-body">
+                <table class="table table-bordered">
+                    <tbody>
+                        <tr>
+                            <th class="bg-light" style="width: 30%;">Nom</th>
+                            <td>{{ projet.nom }}</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Description</th>
+                            <td>{{ projet.description|default('Aucune description') }}</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Budget</th>
+                            <td class="fw-bold text-success">{{ projet.budget }} dt</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Date de Début</th>
+                            <td>{{ projet.dateDebut|date('d/m/Y H:i') }}</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Date de Fin</th>
+                            <td>{{ projet.dateFin|date('d/m/Y H:i') }}</td>
+                        </tr>
+                        <tr>
+                            <th class="bg-light">Statut</th>
+                            <td><span class="badge bg-info text-dark">{{ projet.statut }}</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="mt-4 d-flex gap-2">
+                    <a href="{{ path('app_projet_index') }}" class="btn btn-secondary">Retour</a>
+                    <a href="{{ path('app_projet_edit', {'id': projet.id}) }}" class="btn btn-warning">Modifier</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
