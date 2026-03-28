@@ -16,6 +16,35 @@ class EvenementRepository extends ServiceEntityRepository
         parent::__construct($registry, Evenement::class);
     }
 
+    public function findByArchiveStatus(bool $isArchived): array
+    {
+        return $this->createQueryBuilder('e')
+            ->andWhere('e.isArchived = :val')
+            ->setParameter('val', $isArchived)
+            ->orderBy('e.date', 'DESC') 
+            ->getQuery()
+            ->getResult();
+    }
+
+    public function findAllActive(): array
+    {
+        return $this->findByArchiveStatus(false);
+    }
+
+    public function findAllArchived(): array
+    {
+        return $this->findByArchiveStatus(true);
+    }
+    
+    public function searchByTitle(string $query): array
+    {
+        return $this->createQueryBuilder('e')
+            ->andWhere('e.titre LIKE :query')
+            ->setParameter('query', '%'.$query.'%')
+            ->getQuery()
+            ->getResult();
+    }
+
 //    /**
 //     * @return Evenement[] Returns an array of Evenement objects
 //     */

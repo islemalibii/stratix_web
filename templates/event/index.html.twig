@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <h1>Liste des Événements (Stratix Web)</h1>
+
+    <table border="1">
+        <thead>
+            <tr>
+                <th>Titre</th>
+                <th>Date</th>
+                <th>Lieu</th>
+                <th>Type</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for event in events %}
+                <tr>
+                    <td>{{ event.titre }}</td>
+                    <td>{{ event.date ? event.date|date('d-m-Y H:i') : '' }}</td>
+                    <td>{{ event.lieu }}</td>
+                    <td>{{ event.typeEvent }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4">Aucun événement trouvé dans la base XAMPP.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
